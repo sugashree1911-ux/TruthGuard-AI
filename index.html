@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthGuard AI | News Intelligence Platform</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080e20;
+            color: white;
+            line-height: 1.6;
+        }
+
+        :root {
+            --primary: #55e6d0;
+            --secondary: #36cbb7;
+            --card: #111b33;
+            --border: #293957;
+            --muted: #aab5ca;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(8, 14, 32, 0.96);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #c5cee0;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px 70px;
+            background: radial-gradient(circle at center, #172b50, #080e20 70%);
+        }
+
+        .tag {
+            color: var(--primary);
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 58px);
+            line-height: 1.2;
+            margin: 25px 0;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: var(--primary);
+            color: #081323;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .section {
+            max-width: 1100px;
+            margin: 65px auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .panel h2 {
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 170px;
+            padding: 18px;
+            background: #080e20;
+            border: 1px solid #344565;
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+        }
+
+        button {
+            margin-top: 18px;
+            padding: 13px 25px;
+            background: var(--primary);
+            color: #081323;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: var(--secondary);
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 22px;
+            background: #080e20;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        #prediction {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        #disclaimer {
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .feature {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .feature .icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .feature a {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .two-column h3 {
+            margin-bottom: 12px;
+        }
+
+        #comparisonResult {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #080e20;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        #comparisonResult h3,
+        #comparisonResult h4 {
+            color: var(--primary);
+            margin: 12px 0;
+        }
+
+        #comparisonResult p {
+            color: var(--muted);
+            overflow-wrap: anywhere;
+        }
+
+        .placeholder {
+            margin-top: 15px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .about {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px;
+            border-top: 1px solid var(--border);
+            color: #8492aa;
+        }
+
+        @media(max-width:700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 65px 20px;
+            }
+
+            .panel {
+                padding: 22px;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">TRUTHGUARD <span>AI</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#verify">Verify News</a>
+            <a href="#tools">AI Tools</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="tag">INTELLIGENT NEWS VERIFICATION PLATFORM</div>
+
+        <h1>
+            Discover the <span>Truth.</span><br>
+            Stop Misinformation.
+        </h1>
+
+        <p>
+            An AI-powered platform designed to analyse news,
+            explore information changes and identify suspicious content
+            to support informed decisions.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#verify" class="btn">Start Verification →</a>
+            <a href="#tools" class="btn btn-outline">Explore AI Tools</a>
+        </div>
+    </section>
+
+    <!-- NEWS VERIFICATION -->
+    <section class="section" id="verify">
+        <div class="panel">
+            <h2>🔍 News Verification Centre</h2>
+
+            <p class="description">
+                Submit a news article for machine-learning analysis.
+            </p>
+
+            <textarea id="newsInput" placeholder="Paste your news article here..."></textarea>
+
+            <button onclick="verifyNews()">Analyse News →</button>
+
+            <div class="result" id="result">
+                <div id="prediction"></div>
+                <div id="confidence"></div>
+                <p id="disclaimer"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI TOOLS -->
+    <section class="section" id="tools">
+
+        <div class="section-title">
+            <h2>Explore TruthGuard AI</h2>
+            <p>Intelligent tools for comprehensive news analysis.</p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature">
+                <div class="icon">🧠</div>
+                <h3>AI News Detection</h3>
+                <p>Machine-learning-based classification of news content.</p>
+                <a href="#verify">Open Tool →</a>
+            </div>
+
+            <div class="feature">
+                <div class="icon">📊</div>
+                <h3>News Evolution Tracker</h3>
+                <p>Compare different versions of news articles.</p>
+                <a href="#evolution">Open Tool →</a>
+            </div>
+
+            <div class="feature">
+                <div class="icon">📰</div>
+                <h3>Rumour Origin Tracker</h3>
+                <p>Explore available reports and the history of a claim.</p>
+                <a href="#rumour">Explore Tool →</a>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🌐</div>
+                <h3>Multilingual Analysis</h3>
+                <p>Support news understanding in Tamil and English.</p>
+                <a href="#multilingual">Explore Tool →</a>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🔎</div>
+                <h3>Claim Decomposition</h3>
+                <p>Break a news article into smaller individual claims.</p>
+                <a href="#claims">Explore Tool →</a>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🖼️</div>
+                <h3>Image Context Verification</h3>
+                <p>Examine image context and possible mismatches.</p>
+                <a href="#image">Explore Tool →</a>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🎭</div>
+                <h3>Deepfake Warning</h3>
+                <p>Review possible signs of manipulated media.</p>
+                <a href="#deepfake">Explore Tool →</a>
+            </div>
+
+            <div class="feature">
+                <div class="icon">📚</div>
+                <h3>Evidence Reliability</h3>
+                <p>Organise and examine supporting evidence.</p>
+                <a href="#evidence">Explore Tool →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NEWS EVOLUTION -->
+    <section class="section" id="evolution">
+        <div class="panel">
+
+            <h2>📊 News Evolution Tracker</h2>
+
+            <p class="description">
+                Compare two news articles to identify textual changes.
+            </p>
+
+            <div class="two-column">
+
+                <div>
+                    <h3>Original News</h3>
+                    <textarea id="oldNews" placeholder="Paste original news here..."></textarea>
+                </div>
+
+                <div>
+                    <h3>Updated News</h3>
+                    <textarea id="newNews" placeholder="Paste updated news here..."></textarea>
+                </div>
+
+            </div>
+
+            <button onclick="compareNews()">Compare Articles →</button>
+
+            <div id="comparisonResult"></div>
+
+        </div>
+    </section>
+
+
+    <section class="section" id="rumour">
+        <div class="panel">
+            <h2>📰 Rumour Origin Tracker</h2>
+            <p class="description">
+                Explore the earliest available online reports associated
+                with a news claim.
+            </p>
+            <p class="placeholder">
+                Feature interface prepared. Search and source verification
+                functionality will be connected in the next development phase.
+            </p>
+        </div>
+    </section>
+
+
+    <section class="section" id="claims">
+        <div class="panel">
+            <h2>🔎 Claim Decomposition Engine</h2>
+            <p class="description">
+                Break complex news content into individual statements
+                that can be examined separately.
+            </p>
+            <p class="placeholder">
+                Feature interface prepared. Claim extraction functionality
+                will be added next.
+            </p>
+        </div>
+    </section>
+
+
+    <section class="section" id="multilingual">
+        <div class="panel">
+            <h2>🌐 Multilingual News Analysis</h2>
+            <p class="description">
+                Designed to support news analysis in English and Tamil.
+            </p>
+            <p class="placeholder">
+                Tamil and English processing interface prepared.
+                Language processing functionality will be connected next.
+            </p>
+        </div>
+    </section>
+
+
+    <section class="section" id="image">
+        <div class="panel">
+            <h2>🖼️ Image Context Verification</h2>
+            <p class="description">
+                Examine the context of images associated with news reports.
+            </p>
+            <p class="placeholder">
+                Image upload and context analysis functionality will be
+                connected in the next development phase.
+            </p>
+        </div>
+    </section>
+
+
+    <section class="section" id="deepfake">
+        <div class="panel">
+            <h2>🎭 Deepfake Content Warning</h2>
+            <p class="description">
+                A dedicated interface for reviewing possible signs
+                of manipulated images and media.
+            </p>
+            <p class="placeholder">
+                Media analysis functionality is not yet integrated.
+            </p>
+        </div>
+    </section>
+
+
+    <section class="section" id="evidence">
+        <div class="panel">
+            <h2>📚 Evidence Reliability Analysis</h2>
+            <p class="description">
+                Organise supporting sources and examine their relevance
+                and reliability.
+            </p>
+            <p class="placeholder">
+                Evidence analysis functionality will be connected next.
+            </p>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+        <div class="panel about">
+            <h2>About TruthGuard AI</h2>
+
+            <p class="description">
+                TruthGuard AI is an intelligent news analysis project
+                designed to explore misinformation using machine learning,
+                content comparison and evidence-based verification tools.
+            </p>
+
+            <p class="placeholder">
+                Technology: Python | Flask | HTML | CSS | JavaScript |
+                Machine Learning
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 TruthGuard AI | AI-Powered News Analysis Platform
+        <br>
+        <small>AI predictions are analytical outputs, not proof of truth.</small>
+    </footer>
+
+    <script>
+
+        async function verifyNews() {
+
+            const news = document.getElementById("newsInput").value.trim();
+            const result = document.getElementById("result");
+
+            if (!news) {
+                alert("Please enter news content first.");
+                return;
+            }
+
+            result.style.display = "block";
+            document.getElementById("prediction").innerText = "Analysing...";
+
+            try {
+
+                const response = await fetch("/predict", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ news: news })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Verification failed.");
+                }
+
+                document.getElementById("prediction").innerText =
+                    "AI Analysis Result: " + data.prediction;
+
+                document.getElementById("confidence").innerText =
+                    "Model Confidence Score: " + data.confidence + "%";
+
+                document.getElementById("disclaimer").innerText =
+                    "Note: This is an ML prediction, not proof that the news is true or false.";
+
+            } catch (error) {
+
+                document.getElementById("prediction").innerText = "Error";
+                document.getElementById("confidence").innerText = error.message;
+
+            }
+        }
+
+
+        async function compareNews() {
+
+            const oldNews = document.getElementById("oldNews").value.trim();
+            const newNews = document.getElementById("newNews").value.trim();
+
+            const output = document.getElementById("comparisonResult");
+
+            if (!oldNews || !newNews) {
+                alert("Please enter both news articles.");
+                return;
+            }
+
+            output.style.display = "block";
+            output.innerText = "Comparing articles...";
+
+            try {
+
+                const response = await fetch("/compare", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        old_news: oldNews,
+                        new_news: newNews
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Comparison failed.");
+                }
+
+                output.replaceChildren();
+
+                const similarity = document.createElement("h3");
+                similarity.textContent = "Similarity: " + data.similarity + "%";
+
+                const addedTitle = document.createElement("h4");
+                addedTitle.textContent = "Added Information";
+
+                const addedText = document.createElement("p");
+                addedText.textContent = data.added;
+
+                const removedTitle = document.createElement("h4");
+                removedTitle.textContent = "Removed Information";
+
+                const removedText = document.createElement("p");
+                removedText.textContent = data.removed;
+
+                output.append(
+                    similarity,
+                    addedTitle,
+                    addedText,
+                    removedTitle,
+                    removedText
+                );
+
+            } catch (error) {
+
+                output.textContent = "Error: " + error.message;
+
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
